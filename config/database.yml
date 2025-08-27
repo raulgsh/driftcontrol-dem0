@@ -1,0 +1,141 @@
+# Database Configuration for Different Environments
+# Testing configuration drift detection across environments
+
+development:
+  adapter: postgresql
+  encoding: unicode
+  database: driftcontrol_development
+  pool: 10
+  username: dev_user
+  password: dev_password
+  host: localhost
+  port: 5432
+  schema_search_path: "public"
+  
+  # Connection settings
+  connect_timeout: 30
+  statement_timeout: 0
+  idle_in_transaction_session_timeout: 0
+  
+  # SSL Configuration  
+  sslmode: prefer
+  sslcert: ""
+  sslkey: ""
+  sslrootcert: ""
+  
+  # Performance tuning
+  prepared_statements: true
+  advisory_locks: true
+  
+  # Logging
+  log_statement: "all"
+  log_min_duration_statement: 0
+
+test:
+  adapter: postgresql
+  encoding: unicode
+  database: driftcontrol_test
+  pool: 5
+  username: test_user
+  password: test_password
+  host: localhost
+  port: 5432
+  schema_search_path: "public"
+  
+  # Test-specific settings
+  connect_timeout: 10
+  statement_timeout: 5000
+  
+  # Minimal SSL for testing
+  sslmode: disable
+  
+  # Fast settings for tests
+  prepared_statements: false
+  log_statement: "none"
+
+staging:
+  adapter: postgresql
+  encoding: unicode
+  database: driftcontrol_staging
+  pool: 15
+  username: <%= ENV['DB_USERNAME'] %>
+  password: <%= ENV['DB_PASSWORD'] %>
+  host: <%= ENV['DB_HOST'] || 'staging-db.internal' %>
+  port: <%= ENV['DB_PORT'] || 5432 %>
+  
+  # Production-like settings
+  connect_timeout: 30
+  statement_timeout: 30000
+  idle_in_transaction_session_timeout: 60000
+  
+  # SSL Required in staging
+  sslmode: require
+  sslcert: "<%= ENV['DB_SSL_CERT'] %>"
+  sslkey: "<%= ENV['DB_SSL_KEY'] %>"
+  sslrootcert: "<%= ENV['DB_SSL_ROOT_CERT'] %>"
+  
+  # Performance settings
+  prepared_statements: true
+  advisory_locks: true
+  
+  # Moderate logging
+  log_statement: "ddl"
+  log_min_duration_statement: 1000
+
+production:
+  adapter: postgresql
+  encoding: unicode
+  database: driftcontrol_production
+  pool: 25
+  username: <%= ENV['DB_USERNAME'] %>
+  password: <%= ENV['DB_PASSWORD'] %>
+  host: <%= ENV['DB_HOST'] %>
+  port: <%= ENV['DB_PORT'] || 5432 %>
+  
+  # Production timeouts
+  connect_timeout: 30
+  statement_timeout: 60000
+  idle_in_transaction_session_timeout: 300000
+  
+  # Security - SSL required
+  sslmode: require
+  sslcert: "<%= ENV['DB_SSL_CERT'] %>"
+  sslkey: "<%= ENV['DB_SSL_KEY'] %>"
+  sslrootcert: "<%= ENV['DB_SSL_ROOT_CERT'] %>"
+  
+  # Production performance
+  prepared_statements: true
+  advisory_locks: true
+  
+  # Minimal logging for performance
+  log_statement: "none"
+  log_min_duration_statement: 5000
+  
+  # Connection pooling
+  checkout_timeout: 5
+  reaping_frequency: 10
+  dead_connection_timeout: 30
+
+# Read Replica Configuration (Production only)
+production_replica:
+  adapter: postgresql
+  encoding: unicode
+  database: driftcontrol_production
+  pool: 15
+  username: <%= ENV['DB_REPLICA_USERNAME'] %>
+  password: <%= ENV['DB_REPLICA_PASSWORD'] %>  
+  host: <%= ENV['DB_REPLICA_HOST'] %>
+  port: <%= ENV['DB_PORT'] || 5432 %>
+  
+  # Read-only connection
+  replica: true
+  
+  # Same SSL settings as production
+  sslmode: require
+  sslcert: "<%= ENV['DB_SSL_CERT'] %>"
+  sslkey: "<%= ENV['DB_SSL_KEY'] %>"
+  sslrootcert: "<%= ENV['DB_SSL_ROOT_CERT'] %>"
+  
+  # Optimized for read workloads
+  prepared_statements: true
+  log_statement: "none"

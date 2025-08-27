@@ -1,0 +1,360 @@
+{
+  "metadata": {
+    "version": "1.2.0",
+    "last_updated": "2025-08-26T12:00:00Z",
+    "environment": "development",
+    "description": "Feature flag configuration for DriftControl testing"
+  },
+  "flags": {
+    "user_management": {
+      "new_user_registration": {
+        "enabled": true,
+        "description": "Allow new users to register accounts",
+        "rollout_percentage": 100,
+        "target_groups": ["all"],
+        "created_at": "2025-01-01T00:00:00Z",
+        "updated_at": "2025-08-26T12:00:00Z",
+        "tags": ["auth", "user", "core"]
+      },
+      "social_login": {
+        "enabled": true,
+        "description": "Enable social media login (Google, GitHub)",
+        "rollout_percentage": 85,
+        "target_groups": ["beta_users", "premium"],
+        "providers": {
+          "google": true,
+          "github": true,
+          "facebook": false
+        },
+        "created_at": "2025-02-01T00:00:00Z",
+        "updated_at": "2025-08-20T10:30:00Z",
+        "tags": ["auth", "social", "beta"]
+      },
+      "two_factor_auth": {
+        "enabled": false,
+        "description": "Two-factor authentication requirement",
+        "rollout_percentage": 0,
+        "target_groups": ["admin", "enterprise"],
+        "methods": {
+          "sms": false,
+          "email": true,
+          "totp": false
+        },
+        "created_at": "2025-08-01T00:00:00Z",
+        "updated_at": "2025-08-26T11:45:00Z",
+        "tags": ["security", "auth", "premium"]
+      }
+    },
+    "api_features": {
+      "rate_limiting": {
+        "enabled": true,
+        "description": "API rate limiting enforcement",
+        "rollout_percentage": 100,
+        "limits": {
+          "free_tier": 100,
+          "premium": 1000,
+          "enterprise": 10000
+        },
+        "created_at": "2025-01-15T00:00:00Z",
+        "updated_at": "2025-08-25T14:20:00Z",
+        "tags": ["api", "security", "performance"]
+      },
+      "api_versioning": {
+        "enabled": true,
+        "description": "API versioning support",
+        "rollout_percentage": 100,
+        "supported_versions": ["v1", "v2"],
+        "default_version": "v2",
+        "deprecated_versions": ["v1"],
+        "sunset_dates": {
+          "v1": "2025-12-31T23:59:59Z"
+        },
+        "created_at": "2025-03-01T00:00:00Z",
+        "updated_at": "2025-08-26T09:15:00Z",
+        "tags": ["api", "versioning", "compatibility"]
+      },
+      "graphql_endpoint": {
+        "enabled": false,
+        "description": "GraphQL API endpoint",
+        "rollout_percentage": 15,
+        "target_groups": ["developers", "beta_users"],
+        "features": {
+          "introspection": true,
+          "playground": true,
+          "subscriptions": false
+        },
+        "created_at": "2025-07-01T00:00:00Z",
+        "updated_at": "2025-08-26T16:30:00Z",
+        "tags": ["api", "graphql", "experimental"]
+      }
+    },
+    "ui_features": {
+      "dark_mode": {
+        "enabled": true,
+        "description": "Dark mode toggle for UI",
+        "rollout_percentage": 90,
+        "target_groups": ["all"],
+        "default_theme": "system",
+        "options": ["light", "dark", "system"],
+        "created_at": "2025-04-01T00:00:00Z",
+        "updated_at": "2025-08-24T13:45:00Z",
+        "tags": ["ui", "theme", "accessibility"]
+      },
+      "new_dashboard": {
+        "enabled": true,
+        "description": "New dashboard design and layout",
+        "rollout_percentage": 60,
+        "target_groups": ["beta_users", "premium"],
+        "variants": {
+          "compact": true,
+          "detailed": true,
+          "minimal": false
+        },
+        "created_at": "2025-06-01T00:00:00Z",
+        "updated_at": "2025-08-26T08:20:00Z",
+        "tags": ["ui", "dashboard", "beta"]
+      },
+      "advanced_search": {
+        "enabled": false,
+        "description": "Advanced search with filters and facets",
+        "rollout_percentage": 25,
+        "target_groups": ["power_users", "enterprise"],
+        "features": {
+          "faceted_search": true,
+          "saved_searches": false,
+          "search_history": true
+        },
+        "created_at": "2025-08-01T00:00:00Z",
+        "updated_at": "2025-08-26T15:10:00Z",
+        "tags": ["search", "ui", "advanced"]
+      }
+    },
+    "data_features": {
+      "analytics_tracking": {
+        "enabled": true,
+        "description": "User behavior analytics tracking",
+        "rollout_percentage": 100,
+        "target_groups": ["all"],
+        "providers": {
+          "google_analytics": true,
+          "mixpanel": true,
+          "custom_analytics": false
+        },
+        "privacy_mode": true,
+        "created_at": "2025-01-01T00:00:00Z",
+        "updated_at": "2025-08-25T11:30:00Z",
+        "tags": ["analytics", "tracking", "privacy"]
+      },
+      "data_export": {
+        "enabled": true,
+        "description": "User data export functionality",
+        "rollout_percentage": 100,
+        "target_groups": ["all"],
+        "formats": {
+          "json": true,
+          "csv": true,
+          "xml": false,
+          "pdf": true
+        },
+        "created_at": "2025-05-01T00:00:00Z",
+        "updated_at": "2025-08-26T14:45:00Z",
+        "tags": ["data", "export", "compliance"]
+      },
+      "real_time_notifications": {
+        "enabled": false,
+        "description": "Real-time push notifications",
+        "rollout_percentage": 30,
+        "target_groups": ["premium", "enterprise"],
+        "channels": {
+          "websocket": true,
+          "push": false,
+          "email": true,
+          "sms": false
+        },
+        "created_at": "2025-07-15T00:00:00Z",
+        "updated_at": "2025-08-26T17:00:00Z",
+        "tags": ["notifications", "realtime", "premium"]
+      }
+    },
+    "performance": {
+      "caching": {
+        "enabled": true,
+        "description": "Application-level caching",
+        "rollout_percentage": 100,
+        "target_groups": ["all"],
+        "cache_types": {
+          "redis": true,
+          "memory": true,
+          "cdn": true
+        },
+        "ttl_minutes": 60,
+        "created_at": "2025-02-01T00:00:00Z",
+        "updated_at": "2025-08-26T10:15:00Z",
+        "tags": ["performance", "caching", "optimization"]
+      },
+      "lazy_loading": {
+        "enabled": true,
+        "description": "Lazy loading for images and components",
+        "rollout_percentage": 95,
+        "target_groups": ["all"],
+        "components": {
+          "images": true,
+          "videos": true,
+          "heavy_components": true
+        },
+        "created_at": "2025-03-15T00:00:00Z",
+        "updated_at": "2025-08-24T16:20:00Z",
+        "tags": ["performance", "loading", "optimization"]
+      },
+      "compression": {
+        "enabled": true,
+        "description": "Response compression (gzip, brotli)",
+        "rollout_percentage": 100,
+        "target_groups": ["all"],
+        "algorithms": {
+          "gzip": true,
+          "brotli": true,
+          "deflate": false
+        },
+        "created_at": "2025-01-01T00:00:00Z",
+        "updated_at": "2025-08-26T12:30:00Z",
+        "tags": ["performance", "compression", "bandwidth"]
+      }
+    },
+    "experimental": {
+      "ai_recommendations": {
+        "enabled": false,
+        "description": "AI-powered content recommendations",
+        "rollout_percentage": 5,
+        "target_groups": ["internal", "beta_testers"],
+        "models": {
+          "collaborative_filtering": true,
+          "content_based": false,
+          "hybrid": false
+        },
+        "created_at": "2025-08-15T00:00:00Z",
+        "updated_at": "2025-08-26T18:00:00Z",
+        "tags": ["ai", "recommendations", "experimental"]
+      },
+      "blockchain_integration": {
+        "enabled": false,
+        "description": "Blockchain-based verification",
+        "rollout_percentage": 1,
+        "target_groups": ["internal"],
+        "networks": {
+          "ethereum": false,
+          "polygon": false,
+          "testnet_only": true
+        },
+        "created_at": "2025-08-20T00:00:00Z",
+        "updated_at": "2025-08-26T19:30:00Z",
+        "tags": ["blockchain", "verification", "experimental"]
+      }
+    },
+    "maintenance": {
+      "maintenance_mode": {
+        "enabled": false,
+        "description": "System maintenance mode",
+        "rollout_percentage": 0,
+        "target_groups": [],
+        "message": "System is currently under maintenance. Please try again later.",
+        "bypass_groups": ["admin", "internal"],
+        "estimated_duration_minutes": 120,
+        "created_at": "2025-01-01T00:00:00Z",
+        "updated_at": "2025-08-26T06:00:00Z",
+        "tags": ["maintenance", "system", "critical"]
+      },
+      "read_only_mode": {
+        "enabled": false,
+        "description": "Read-only mode for database maintenance",
+        "rollout_percentage": 0,
+        "target_groups": [],
+        "allowed_operations": ["read", "view"],
+        "bypass_groups": ["admin"],
+        "created_at": "2025-01-01T00:00:00Z",
+        "updated_at": "2025-08-26T06:00:00Z",
+        "tags": ["maintenance", "database", "readonly"]
+      }
+    }
+  },
+  "target_groups": {
+    "all": {
+      "description": "All users",
+      "criteria": {}
+    },
+    "beta_users": {
+      "description": "Users who opted into beta features",
+      "criteria": {
+        "user_attributes": {
+          "beta_opt_in": true
+        }
+      }
+    },
+    "premium": {
+      "description": "Premium subscription users",
+      "criteria": {
+        "subscription_tier": ["premium", "pro"]
+      }
+    },
+    "enterprise": {
+      "description": "Enterprise customers",
+      "criteria": {
+        "subscription_tier": ["enterprise"],
+        "account_type": "business"
+      }
+    },
+    "admin": {
+      "description": "System administrators",
+      "criteria": {
+        "user_role": ["admin", "super_admin"]
+      }
+    },
+    "internal": {
+      "description": "Internal team members",
+      "criteria": {
+        "email_domain": ["company.com", "internal.com"]
+      }
+    },
+    "developers": {
+      "description": "Developer accounts",
+      "criteria": {
+        "user_attributes": {
+          "developer_access": true
+        }
+      }
+    },
+    "power_users": {
+      "description": "High-engagement users",
+      "criteria": {
+        "user_attributes": {
+          "monthly_active_days": {"$gte": 20}
+        }
+      }
+    },
+    "beta_testers": {
+      "description": "Dedicated beta testing group",
+      "criteria": {
+        "user_tags": ["beta_tester"],
+        "consent_level": "full"
+      }
+    }
+  },
+  "environments": {
+    "development": {
+      "override_enabled": true,
+      "force_enable": ["maintenance_mode"],
+      "force_disable": ["analytics_tracking"]
+    },
+    "staging": {
+      "override_enabled": true,
+      "force_enable": ["maintenance_mode"],
+      "rollout_multiplier": 0.5
+    },
+    "production": {
+      "override_enabled": false,
+      "force_enable": [],
+      "force_disable": [],
+      "rollout_multiplier": 1.0
+    }
+  }
+}

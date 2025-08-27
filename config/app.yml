@@ -1,0 +1,149 @@
+# Application Configuration - Testing Config Drift Detection
+# This file contains various configuration scenarios for testing
+
+# Database Configuration
+database:
+  host: localhost
+  port: 5432
+  name: driftcontrol_test
+  username: app_user
+  password: ${DB_PASSWORD}  # Environment variable
+  ssl_mode: require
+  pool_size: 10
+  timeout: 30
+  
+# Redis Configuration  
+redis:
+  host: localhost
+  port: 6379
+  database: 0
+  password: ${REDIS_PASSWORD}
+  ssl: false
+  timeout: 5
+  pool_size: 5
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8080
+  cors:
+    enabled: true
+    origins:
+      - "https://app.example.com"
+      - "https://admin.example.com"
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+    headers: ["Content-Type", "Authorization", "X-Requested-With"]
+  rate_limiting:
+    enabled: true
+    requests_per_minute: 100
+    burst_limit: 150
+  
+# Authentication & Security
+auth:
+  jwt_secret: ${JWT_SECRET}  # Critical security setting
+  jwt_expiry: 3600
+  refresh_token_expiry: 604800
+  bcrypt_rounds: 12
+  session_timeout: 1800
+  
+# OAuth Configuration
+oauth:
+  google:
+    client_id: ${GOOGLE_CLIENT_ID}
+    client_secret: ${GOOGLE_CLIENT_SECRET}
+    redirect_uri: "https://app.example.com/auth/google/callback"
+  github:
+    client_id: ${GITHUB_CLIENT_ID}  
+    client_secret: ${GITHUB_CLIENT_SECRET}
+    redirect_uri: "https://app.example.com/auth/github/callback"
+
+# Email Configuration
+email:
+  provider: "sendgrid"
+  api_key: ${SENDGRID_API_KEY}
+  from_email: "noreply@example.com"
+  from_name: "DriftControl Test App"
+  templates:
+    welcome: "welcome-email-v2"
+    reset_password: "reset-password-v1"
+    notification: "notification-v1"
+
+# Storage Configuration
+storage:
+  provider: "s3"
+  bucket: "driftcontrol-test-storage"
+  region: "us-west-2"
+  access_key: ${AWS_ACCESS_KEY_ID}
+  secret_key: ${AWS_SECRET_ACCESS_KEY}
+  public_url: "https://cdn.example.com"
+  upload_limits:
+    max_file_size: "10MB"
+    allowed_types: ["jpg", "png", "pdf", "doc", "docx"]
+
+# Monitoring & Observability
+monitoring:
+  enabled: true
+  metrics:
+    provider: "prometheus"
+    endpoint: "/metrics"
+    scrape_interval: 15
+  logging:
+    level: "info"
+    format: "json"
+    output: "stdout"
+    structured: true
+  tracing:
+    enabled: true
+    provider: "jaeger"
+    endpoint: "http://localhost:14268/api/traces"
+    sampling_rate: 0.1
+
+# Feature Flags (These will be moved to separate file)
+features:
+  new_user_onboarding: true
+  advanced_analytics: false
+  beta_dashboard: true
+  experimental_api: false
+  maintenance_mode: false
+
+# Background Jobs
+jobs:
+  redis_url: ${REDIS_URL}
+  queue_name: "driftcontrol_jobs"
+  concurrency: 5
+  retry_attempts: 3
+  retry_delay: 300
+  
+# Cache Configuration  
+cache:
+  provider: "redis"
+  ttl: 3600
+  key_prefix: "driftcontrol:"
+  compression: true
+  
+# Third-party Integrations
+integrations:
+  stripe:
+    public_key: ${STRIPE_PUBLIC_KEY}
+    secret_key: ${STRIPE_SECRET_KEY}
+    webhook_secret: ${STRIPE_WEBHOOK_SECRET}
+  slack:
+    webhook_url: ${SLACK_WEBHOOK_URL}
+    channel: "#alerts"
+  analytics:
+    google_analytics: ${GA_TRACKING_ID}
+    mixpanel_token: ${MIXPANEL_TOKEN}
+
+# Environment Specific Settings
+environment: "development"
+debug: true
+profiling: false
+hot_reload: true
+
+# Security Headers
+security:
+  content_security_policy: "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net"
+  x_frame_options: "DENY"
+  x_content_type_options: "nosniff"
+  referrer_policy: "strict-origin-when-cross-origin"
+  permissions_policy: "geolocation=(), microphone=(), camera=()"
