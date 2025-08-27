@@ -54,12 +54,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/User'
-  /users/{userIdentifier}:
+  /users/{userId}:
     get:
       summary: Get user by ID
       description: Retrieve a specific user by their ID
       parameters:
-        - name: userIdentifier
+        - name: userId
           in: path
           required: true
           schema:
@@ -78,7 +78,7 @@ paths:
       summary: Update user
       description: Update an existing user
       parameters:
-        - name: userIdentifier
+        - name: userId
           in: path
           required: true
           schema:
@@ -103,7 +103,7 @@ paths:
       summary: Delete user
       description: Delete an existing user
       parameters:
-        - name: userIdentifier
+        - name: userId
           in: path
           required: true
           schema:
@@ -114,76 +114,7 @@ paths:
           description: User deleted successfully
         '404':
           description: User not found
-  /products:
-    get:
-      summary: List products
-      description: Retrieve a list of products with optional filtering
-      parameters:
-        - name: category
-          in: query
-          required: false
-          schema:
-            type: string
-          description: Filter by product category
-        - name: minPrice
-          in: query
-          required: false
-          schema:
-            type: number
-            format: float
-          description: Minimum price filter
-        - name: maxPrice
-          in: query
-          required: false
-          schema:
-            type: number
-            format: float
-          description: Maximum price filter
-      responses:
-        '200':
-          description: List of products
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Product'
-    post:
-      summary: Create product
-      description: Create a new product
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/CreateProduct'
-      responses:
-        '201':
-          description: Product created successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Product'
-  /products/{productId}:
-    get:
-      summary: Get product by ID
-      description: Retrieve a specific product by its ID
-      parameters:
-        - name: productId
-          in: path
-          required: true
-          schema:
-            type: integer
-          description: The product ID
-      responses:
-        '200':
-          description: Product found
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Product'
-        '404':
-          description: Product not found
+  
   /orders:
     post:
       summary: Create order
